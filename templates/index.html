@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reddit Prospects - GTM Automation</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fab fa-reddit-alien"></i> Reddit Prospects Dashboard</h1>
+            <p class="subtitle">AI-powered customer retention lead generation</p>
+            <div class="header-actions">
+                <button id="crawlBtn" class="crawl-btn">
+                    <i class="fas fa-search"></i> Find New Prospects
+                </button>
+                <button id="sendReminderBtn" class="send-reminder-btn" style="display: none;">
+                    <i class="fas fa-bell"></i> Send Reminder (<span id="selectedCount">0</span>)
+                </button>
+                <button id="downloadBtn" class="download-btn" style="display: none;">
+                    <i class="fas fa-download"></i> Download CSV
+                </button>
+            </div>
+        </header>
+
+        <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+            <div class="spinner"></div>
+            <p>Analyzing Reddit posts for quality prospects...</p>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat">
+                <span class="stat-label">Total Prospects:</span>
+                <span id="totalProspects" class="stat-value">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Comments Posted:</span>
+                <span id="commentsPosted" class="stat-value">0</span>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table id="prospectsTable" class="prospects-table">
+                <thead>
+                    <tr>
+                        <th class="checkbox-col">
+                            <input type="checkbox" id="selectAllCheckbox" title="Select/Deselect All">
+                        </th>
+                        <th class="serial-col">#</th>
+                        <th class="content-col">Content</th>
+                        <th class="suggestion-col">Suggested Comment</th>
+                        <th class="action-col">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="prospectsBody">
+                    <!-- Prospects will be loaded here -->
+                </tbody>
+            </table>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+            <i class="fas fa-search"></i>
+            <h3>No prospects found yet</h3>
+            <p>Click "Find New Prospects" to start discovering potential customers with retention problems.</p>
+        </div>
+    </div>
+
+    <!-- Tooltip for full content -->
+    <div id="tooltip" class="tooltip"></div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
