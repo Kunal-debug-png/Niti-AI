@@ -36,11 +36,6 @@ REDDIT_PASSWORD = os.getenv("REDDIT_PASSWORD")
 HF_TOKEN = os.getenv("HF_API_KEY")
 ZAPIER_WEBHOOK_URL = os.getenv("ZAPIER_WEBHOOK_URL")
 
-# NVIDIA NIM API Configuration
-NVIDIA_API_KEY = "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"
-NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1"
-NVIDIA_MODEL = "meta/llama-3.1-8b-instruct"
-
 PAIN_POINT_KEYWORDS = [
     "customers aren't coming back",
     "one-time buyers",
